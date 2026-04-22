@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:wabiz/src/core/theme/theme.dart';
 import 'package:wabiz/src/features/home/view_model/home_view_model.dart';
@@ -112,20 +113,24 @@ class _HomePageState extends State<HomePage> {
                                     mainAxisSpacing: 0,
                                   ),
                               itemBuilder: (context, index) {
+                                final data = value[index];
                                 return InkWell(
+                                  onTap: () {
+                                    context.push('/home/category/${data.id}');
+                                  },
                                   child: Column(
                                     children: [
                                       CircleAvatar(
                                         radius: 38,
                                         backgroundColor: AppColors.bg,
                                         child: Image.asset(
-                                          value[index].iconPath ?? "",
+                                          data.iconPath ?? "",
                                           height: 42,
                                           width: 42,
                                         ),
                                       ),
                                       Gap(4),
-                                      Text(value[index].title ?? ""),
+                                      Text(data.title ?? ""),
                                     ],
                                   ),
                                 );
