@@ -97,7 +97,7 @@ final class FetchHomeProjectsProvider
   }
 }
 
-String _$fetchHomeProjectsHash() => r'f6135b3b8a5b036c88d9934939ab1f58ff291635';
+String _$fetchHomeProjectsHash() => r'eeb0c9aa6f8cd6831d68fb2df496a73bcc37b710';
 
 @ProviderFor(fetchHomeCategories)
 final fetchHomeCategoriesProvider = FetchHomeCategoriesProvider._();
