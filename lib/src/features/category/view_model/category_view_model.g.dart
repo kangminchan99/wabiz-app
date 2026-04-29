@@ -42,7 +42,7 @@ final class CategoryScreenViewModelProvider
 }
 
 String _$categoryScreenViewModelHash() =>
-    r'01500166ae0ba10e338496ffd536ae512433397c';
+    r'5c911cf76ad8b9e95a872b1571d1b1fcf1c42f9d';
 
 abstract class _$CategoryScreenViewModel
     extends $Notifier<CategoryScreenState> {
