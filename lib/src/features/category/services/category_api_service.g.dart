@@ -55,4 +55,4 @@ final class CategoryApiServiceProvider
 }
 
 String _$categoryApiServiceHash() =>
-    r'a7ac9abe791d0ab888152c0cf39aedb0b37f0579';
+    r'bdc8b1b5342c6226b52ec0d507c3a0cabebb7ed5';

@@ -12,7 +12,7 @@ part of 'category_api.dart';
 
 class _CategoryApiClient implements CategoryApiClient {
   _CategoryApiClient(this._dio, {this.baseUrl, this.errorLogger}) {
-    baseUrl ??= 'https://localhost:3000/api/v1';
+    baseUrl ??= 'http://localhost:3000/api/v1';
   }
 
   final Dio _dio;
