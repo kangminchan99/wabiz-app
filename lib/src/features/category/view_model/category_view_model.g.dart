@@ -42,7 +42,7 @@ final class CategoryScreenViewModelProvider
 }
 
 String _$categoryScreenViewModelHash() =>
-    r'5c911cf76ad8b9e95a872b1571d1b1fcf1c42f9d';
+    r'f55d15f0dd6a63c11c2c08f0d303a9c79ca37254';
 
 abstract class _$CategoryScreenViewModel
     extends $Notifier<CategoryScreenState> {
@@ -160,7 +160,7 @@ final class FetchCategoryProjectsProvider
 }
 
 String _$fetchCategoryProjectsHash() =>
-    r'f29984cc9186e77cff69e10a1c9ac51ebe2cd55c';
+    r'43d28e648ad1f92d47e3f799ddc4e8e6ba857394';
 
 final class FetchCategoryProjectsFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<CategoryModel>, String> {

@@ -15,5 +15,5 @@ CategoryApiClient categoryApiService(ref) {
     localhost = "10.0.2.2";
   }
 
-  return CategoryApiClient(dio, baseUrl: 'https://$localhost:3000/api/v1');
+  return CategoryApiClient(dio, baseUrl: 'http://$localhost:3000/api/v1');
 }

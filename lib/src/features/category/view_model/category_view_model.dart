@@ -53,10 +53,10 @@ class CategoryScreenViewModel extends _$CategoryScreenViewModel {
       projectState: const AsyncValue.loading(),
     );
 
-    final _projects = [...state.projects];
+    final projects = [...state.projects];
 
     if (filter == EnumCategoryProjectType.lowFunded) {
-      _projects.sort((a, b) {
+      projects.sort((a, b) {
         if ((a.totalFunded ?? 0) > (b.totalFunded ?? 0)) {
           return 1;
         } else {
@@ -64,7 +64,7 @@ class CategoryScreenViewModel extends _$CategoryScreenViewModel {
         }
       });
     } else if (filter == EnumCategoryProjectType.highFunded) {
-      _projects.sort((a, b) {
+      projects.sort((a, b) {
         if ((a.totalFunded ?? 0) < (b.totalFunded ?? 0)) {
           return 1;
         } else {
@@ -75,7 +75,7 @@ class CategoryScreenViewModel extends _$CategoryScreenViewModel {
 
     state = state.copyWith(
       projectFilter: filter,
-      projectState: AsyncValue.data(_projects),
+      projectState: AsyncValue.data(projects),
     );
   }
 
@@ -90,16 +90,17 @@ class CategoryScreenViewModel extends _$CategoryScreenViewModel {
         typeId = 'best';
       }
     }
-    final AsyncValue<List<CategoryItemModel>> _state = await AsyncValue.guard(
-      () async {
-        final response = await ref
-            .watch(categoryRepoProvider)
-            .getCategoryProjects(categoryId, typeId);
-        return response.projects;
-      },
-    );
+    final projectResult = await AsyncValue.guard(() async {
+      final response = await ref
+          .read(categoryRepoProvider)
+          .getCategoryProjects(categoryId, typeId);
+      return response.projects;
+    });
 
-    state = state.copyWith(projectState: _state, projects: _state.value ?? []);
+    state = state.copyWith(
+      projectState: projectResult,
+      projects: projectResult.value ?? [],
+    );
   }
 }
 
@@ -128,7 +129,7 @@ Future<List<ProjectType>> fetchTypeTabs(ref) async {
 Future<CategoryModel> fetchCategoryProjects(ref, String categoryId) async {
   final response = await ref
       .watch(categoryRepoProvider)
-      .getProjectsByCategory(categoryId);
+      .getProjectsByCategoryId(categoryId);
   return response;
 }
 

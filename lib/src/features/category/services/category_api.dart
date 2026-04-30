@@ -4,7 +4,7 @@ import 'package:wabiz/src/features/category/model/category_model.dart';
 
 part 'category_api.g.dart';
 
-@RestApi(baseUrl: 'https://localhost:3000/api/v1')
+@RestApi(baseUrl: 'http://localhost:3000/api/v1')
 abstract class CategoryApiClient {
   factory CategoryApiClient(Dio dio, {String baseUrl}) = _CategoryApiClient;
 
